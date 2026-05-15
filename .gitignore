@@ -1,0 +1,20 @@
+# Firebase Secrets
+backend/serviceAccountKey.json
+serviceAccountKey.json
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+
+# Environment
+.env*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.log

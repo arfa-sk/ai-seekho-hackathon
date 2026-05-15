@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-dotenv
+firebase-admin
+google-cloud-firestore
+pydantic
+google-generativeai
+python-multipart
