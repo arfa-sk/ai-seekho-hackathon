@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
+import 'package:xidmat_app/core/config/api_config.dart';
 
 class ProviderApiService {
-  // Use 10.0.2.2 for Android Emulator, localhost for iOS/Web
-  final String baseUrl = 'http://localhost:8000';
+  String get baseUrl => ApiConfig.baseUrl;
 
   Future<List<dynamic>> fetchProviders({String? category}) async {
     try {

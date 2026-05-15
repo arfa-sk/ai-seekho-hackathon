@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:xidmat_app/core/theme/app_theme.dart';
 import 'package:xidmat_app/features/auth/presentation/screens/splash_screen.dart';
 import 'package:xidmat_app/features/home/presentation/screens/home_screen.dart';
@@ -23,18 +24,24 @@ import 'package:firebase_core/firebase_core.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Firebase initialization with real Web Config
-  await Firebase.initializeApp(
-    options: const FirebaseOptions(
-      apiKey: "AIzaSyC0m_Tao1qUpglxl-G5f3709VzzkwynVyc",
-      authDomain: "hackathon-app-fe165.firebaseapp.com",
-      projectId: "hackathon-app-fe165",
-      storageBucket: "hackathon-app-fe165.firebasestorage.app",
-      messagingSenderId: "169165339541",
-      appId: "1:169165339541:web:101842497dcbce8621d49c",
-      measurementId: "G-PFYHL2LP1Q",
-    ),
-  );
+  // Firebase initialization: Use Web config for Web, Native config for Mobile
+  if (Firebase.apps.isEmpty) {
+    if (kIsWeb) {
+      await Firebase.initializeApp(
+        options: const FirebaseOptions(
+          apiKey: "AIzaSyC0m_Tao1qUpglxl-G5f3709VzzkwynVyc",
+          authDomain: "hackathon-app-fe165.firebaseapp.com",
+          projectId: "hackathon-app-fe165",
+          storageBucket: "hackathon-app-fe165.firebasestorage.app",
+          messagingSenderId: "169165339541",
+          appId: "1:169165339541:web:101842497dcbce8621d49c",
+          measurementId: "G-PFYHL2LP1Q",
+        ),
+      );
+    } else {
+      await Firebase.initializeApp();
+    }
+  }
   
   runApp(
     MultiProvider(

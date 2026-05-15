@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "169165339541",
+    "project_id": "hackathon-app-fe165",
+    "storage_bucket": "hackathon-app-fe165.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:169165339541:android:1fca135be7daa1a421d49c",
+        "android_client_info": {
+          "package_name": "com.example.xidmat_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "169165339541-i3djkqlirlbnn9cv5lu3i8efg9bcm40s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjUZ3v-3WaL95PcU_8Cc7CuTONOJH5Jvw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "169165339541-i3djkqlirlbnn9cv5lu3i8efg9bcm40s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

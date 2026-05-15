@@ -2,14 +2,17 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart' as g_auth;
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:xidmat_app/core/config/api_config.dart';
 
 class AuthApiService {
-  final String baseUrl = 'http://localhost:8000';
+  String get baseUrl => ApiConfig.baseUrl;
+  
   final FirebaseAuth _auth = FirebaseAuth.instance;
   
-  // Using the prefixed class name with the Correct Original Web Client ID
   final g_auth.GoogleSignIn _googleSignIn = g_auth.GoogleSignIn(
-    clientId: '169165339541-i3djkqlirlbnn9cv5lu3i8efg9bcm40s.apps.googleusercontent.com',
+    clientId: kIsWeb ? ApiConfig.webClientId : null,
+    serverClientId: kIsWeb ? null : ApiConfig.webClientId,
   );
 
   // 1. Email + Password Signup
@@ -60,20 +63,31 @@ class AuthApiService {
     }
   }
 
-  // 3. Google Sign-In (Improved Native Firebase Flow for Web)
+  // 3. Google Sign-In (Cross-Platform)
   Future<Map<String, dynamic>?> signInWithGoogle() async {
     try {
-      // Create a Google Provider
-      GoogleAuthProvider googleProvider = GoogleAuthProvider();
-      
-      // Force account selection every time
-      googleProvider.setCustomParameters({
-        'prompt': 'select_account'
-      });
+      User? user;
 
-      // Trigger the Popup (This is the standard Firebase way for Web)
-      UserCredential result = await _auth.signInWithPopup(googleProvider);
-      User? user = result.user;
+      if (kIsWeb) {
+        // WEB FLOW
+        GoogleAuthProvider googleProvider = GoogleAuthProvider();
+        googleProvider.setCustomParameters({'prompt': 'select_account'});
+        UserCredential result = await _auth.signInWithPopup(googleProvider);
+        user = result.user;
+      } else {
+        // MOBILE FLOW
+        final g_auth.GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+        if (googleUser == null) return null;
+
+        final g_auth.GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+        final AuthCredential credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+
+        UserCredential result = await _auth.signInWithCredential(credential);
+        user = result.user;
+      }
 
       if (user != null) {
         print('Firebase Google Sign-In Success: ${user.email}');
@@ -94,7 +108,7 @@ class AuthApiService {
       return null;
     } catch (e) {
       print('DETAILED Google Sign-In error: $e');
-      rethrow; // Catch this in the UI to show the red bar
+      rethrow;
     }
   }
 
