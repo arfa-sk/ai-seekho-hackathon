@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:xidmat_app/core/config/api_config.dart';
 
@@ -12,7 +12,7 @@ class ProviderApiService {
       if (category != null) {
         url += '?category=${Uri.encodeComponent(category)}';
       }
-      final response = await http.get(Uri.parse(url));
+      final response = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
       
       if (response.statusCode == 200) {
         return json.decode(response.body);
@@ -20,7 +20,7 @@ class ProviderApiService {
         throw Exception('Failed to load providers');
       }
     } catch (e) {
-      print('Error fetching providers: $e');
+      debugPrint('Error fetching providers: $e');
       return [];
     }
   }
@@ -31,20 +31,21 @@ class ProviderApiService {
         Uri.parse('$baseUrl/analyze-intent'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'text': text}),
-      );
+      ).timeout(const Duration(seconds: 10));
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
       }
       return null;
     } catch (e) {
-      print('Error analyzing intent: $e');
+      debugPrint('Error analyzing intent: $e');
       return null;
     }
   }
 
   Future<Map<String, dynamic>?> fetchProviderDetails(String id) async {
     try {
-      final response = await http.get(Uri.parse('$baseUrl/providers/$id'));
+      final response = await http.get(Uri.parse('$baseUrl/providers/$id'))
+          .timeout(const Duration(seconds: 10));
       
       if (response.statusCode == 200) {
         return json.decode(response.body);
@@ -52,7 +53,7 @@ class ProviderApiService {
         return null;
       }
     } catch (e) {
-      print('Error fetching provider details: $e');
+      debugPrint('Error fetching provider details: $e');
       return null;
     }
   }

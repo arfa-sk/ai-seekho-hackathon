@@ -118,7 +118,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   const SizedBox(height: 12),
                   _priceRow('Distance', 'PKR 500'),
                   const SizedBox(height: 12),
-                  Divider(color: Colors.white.withOpacity(0.1)),
+                  Divider(color: Colors.white.withValues(alpha: 0.1)),
                   const SizedBox(height: 12),
                   _priceRow('Total Amount', 'PKR 2,400', isTotal: true),
                 ],
@@ -222,7 +222,7 @@ class _TimeSlot extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? Theme.of(context).colorScheme.primary : (isAvailable ? Theme.of(context).colorScheme.surface : Colors.white.withOpacity(0.05)),
+          color: isSelected ? Theme.of(context).colorScheme.primary : (isAvailable ? Theme.of(context).colorScheme.surface : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(99),
           border: Border.all(
             color: isSelected ? Colors.transparent : (isAvailable ? Colors.white10 : Colors.transparent),

@@ -24,7 +24,7 @@ class BookingConfirmationScreen extends StatelessWidget {
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
               ),
             ),
           ),
@@ -40,8 +40,8 @@ class BookingConfirmationScreen extends StatelessWidget {
                   height: 100,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Theme.of(context).colorScheme.tertiary.withOpacity(0.1),
-                    border: Border.all(color: Theme.of(context).colorScheme.tertiary.withOpacity(0.3), width: 2),
+                    color: Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.1),
+                    border: Border.all(color: Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.3), width: 2),
                   ),
                   child: Icon(Icons.check_rounded, size: 50, color: Theme.of(context).colorScheme.tertiary),
                 ),

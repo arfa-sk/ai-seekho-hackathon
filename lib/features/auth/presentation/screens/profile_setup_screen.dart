@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:xidmat_app/core/providers/user_provider.dart';
-import 'package:xidmat_app/core/widgets/glass_card.dart';
 import 'package:xidmat_app/features/auth/data/services/auth_api_service.dart';
 
 class ProfileSetupScreen extends StatefulWidget {
@@ -39,6 +38,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         address: _addressController.text,
       );
       
+      if (!mounted) return;
       setState(() => _isLoading = false);
 
       if (user != null) {
@@ -46,6 +46,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Signup Error: ${e.toString()}')),
@@ -73,7 +74,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             const SizedBox(height: 8),
             Text(
               'Register today for premium home services in Karachi.',
-              style: TextStyle(color: Colors.white.withOpacity(0.5)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
             ),
             const SizedBox(height: 48),
             

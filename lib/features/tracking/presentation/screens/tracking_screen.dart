@@ -60,7 +60,7 @@ class TrackingScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(Icons.message_outlined, color: Theme.of(context).colorScheme.primary, size: 20),
@@ -98,7 +98,7 @@ class TrackingScreen extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => Navigator.pushNamed(context, '/dispute'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.white.withOpacity(0.05),
+                              backgroundColor: Colors.white.withValues(alpha: 0.05),
                               foregroundColor: Colors.white,
                             ),
                             child: const Text('Report Issue'),
@@ -136,7 +136,7 @@ class TrackingScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: isCompleted ? Theme.of(context).colorScheme.primary : Colors.white10,
                   boxShadow: isCompleted ? [
-                    BoxShadow(color: Theme.of(context).colorScheme.primary.withOpacity(0.4), blurRadius: 10)
+                    BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4), blurRadius: 10)
                   ] : null,
                 ),
               ),

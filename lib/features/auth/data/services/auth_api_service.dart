@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart' as g_auth;
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart';
 import 'package:xidmat_app/core/config/api_config.dart';
 
 class AuthApiService {
@@ -41,7 +41,7 @@ class AuthApiService {
       }
       return null;
     } catch (e) {
-      print('Signup error: $e');
+      debugPrint('Signup error: $e');
       rethrow;
     }
   }
@@ -58,7 +58,7 @@ class AuthApiService {
       }
       return null;
     } catch (e) {
-      print('Login error: $e');
+      debugPrint('Login error: $e');
       rethrow;
     }
   }
@@ -90,13 +90,19 @@ class AuthApiService {
       }
 
       if (user != null) {
-        print('Firebase Google Sign-In Success: ${user.email}');
+        debugPrint('Firebase Google Sign-In Success: ${user.email}');
         
-        // Check if user exists in our FastAPI backend
+        // 1. Check if user exists in backend (timeout handled internally)
+        debugPrint('Checking backend for UID: ${user.uid}...');
         final existingUser = await getUserByUid(user.uid);
-        if (existingUser != null) return existingUser;
 
-        // If new, sync with backend
+        if (existingUser != null) {
+          debugPrint('User found in backend, returning.');
+          return existingUser;
+        }
+
+        // 2. If new, sync with backend (timeout handled internally)
+        debugPrint('User not found, syncing with backend...');
         return await _syncUserWithBackend(
           uid: user.uid,
           name: user.displayName ?? 'New User',
@@ -107,19 +113,27 @@ class AuthApiService {
       }
       return null;
     } catch (e) {
-      print('DETAILED Google Sign-In error: $e');
+      debugPrint('DETAILED Google Sign-In error: $e');
       rethrow;
     }
   }
 
   Future<Map<String, dynamic>?> getUserByUid(String uid) async {
     try {
-      final response = await http.get(Uri.parse('$baseUrl/users/uid/$uid'));
+      final url = '$baseUrl/users/uid/$uid';
+      debugPrint('AUTH_API: Requesting user from URL: $url');
+      final response = await http.get(Uri.parse(url))
+          .timeout(const Duration(seconds: 20));
+      
+      debugPrint('AUTH_API: Response status: ${response.statusCode}');
+      debugPrint('AUTH_API: Response body: ${response.body}');
+
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
       }
       return null;
     } catch (e) {
+      debugPrint('AUTH_API: Error getting user by UID: $e');
       return null;
     }
   }
@@ -132,8 +146,10 @@ class AuthApiService {
     required String address,
   }) async {
     try {
+      final url = '$baseUrl/users';
+      debugPrint('AUTH_API: Syncing user to URL: $url');
       final response = await http.post(
-        Uri.parse('$baseUrl/users'),
+        Uri.parse(url),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'uid': uid,
@@ -143,13 +159,27 @@ class AuthApiService {
           'address': address,
           'role': 'user',
         }),
-      );
-      if (response.statusCode == 200) {
-        return jsonDecode(response.body)['user'];
+      ).timeout(const Duration(seconds: 10));
+
+      debugPrint('AUTH_API: Sync status: ${response.statusCode}');
+      debugPrint('AUTH_API: Sync body snippet: ${response.body.length > 100 ? response.body.substring(0, 100) : response.body}');
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        try {
+          final data = jsonDecode(response.body);
+          if (data is Map && data.containsKey('user')) {
+            return Map<String, dynamic>.from(data['user']);
+          }
+          if (data is Map) {
+            return Map<String, dynamic>.from(data);
+          }
+        } catch (e) {
+          debugPrint('AUTH_API: JSON Parse Error: $e');
+        }
       }
       return null;
     } catch (e) {
-      print('Sync error: $e');
+      debugPrint('AUTH_API: Sync error/timeout: $e');
       return null;
     }
   }

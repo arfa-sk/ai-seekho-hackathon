@@ -23,6 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
     
     final result = await _apiService.analyzeIntent(_searchController.text);
     
+    if (!mounted) return;
     setState(() => _isSearching = false);
 
     if (result != null) {
@@ -133,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisCount: 4,
                 mainAxisSpacing: 20,
                 crossAxisSpacing: 20,
-                children: [
+                children: const [
                   CategoryItem(icon: Icons.flash_on, label: 'Electrician'),
                   CategoryItem(icon: Icons.water_drop, label: 'Plumber'),
                   CategoryItem(icon: Icons.ac_unit, label: 'AC Repair'),
@@ -188,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: FloatingBottomNav(),
+      bottomNavigationBar: const FloatingBottomNav(),
     );
   }
 }
@@ -251,7 +252,7 @@ class BookingCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(Icons.history),
@@ -270,7 +271,7 @@ class BookingCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(99),
             ),
             child: Text(
@@ -297,9 +298,9 @@ class FloatingBottomNav extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1F1F25).withOpacity(0.9),
+        color: const Color(0xFF1F1F25).withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

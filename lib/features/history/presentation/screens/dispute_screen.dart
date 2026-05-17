@@ -55,13 +55,13 @@ class _DisputeScreenState extends State<DisputeScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
                       color: isSelected 
-                          ? Theme.of(context).colorScheme.primary.withOpacity(0.1) 
+                          ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1) 
                           : Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(99),
                       border: Border.all(
                         color: isSelected 
                             ? Theme.of(context).colorScheme.primary 
-                            : Colors.white.withOpacity(0.05),
+                            : Colors.white.withValues(alpha: 0.05),
                       ),
                     ),
                     child: Text(

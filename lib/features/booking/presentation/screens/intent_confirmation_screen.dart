@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:xidmat_app/core/widgets/glass_card.dart';
 
 class IntentConfirmationScreen extends StatelessWidget {
   const IntentConfirmationScreen({super.key});
@@ -83,7 +82,7 @@ class IntentConfirmationScreen extends StatelessWidget {
                     onPressed: () {},
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 18),
-                      side: BorderSide(color: Colors.white.withOpacity(0.2)),
+                      side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(99)),
                     ),
                     child: const Text('Edit Details', style: TextStyle(color: Colors.white)),
@@ -132,7 +131,7 @@ class IntentConfirmationScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.only(left: 48),
-            child: Divider(color: Colors.white.withOpacity(0.05)),
+            child: Divider(color: Colors.white.withValues(alpha: 0.05)),
           ),
           const SizedBox(height: 8),
         ],

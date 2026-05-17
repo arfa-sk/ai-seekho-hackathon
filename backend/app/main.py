@@ -24,6 +24,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/ping")
+async def ping():
+    print("BACKEND: Received PING from mobile")
+    return {"status": "ok", "message": "PONG"}
+
 # Initialize Firebase Admin
 key_path = 'serviceAccountKey.json'
 if not os.path.exists(key_path):
@@ -76,21 +81,32 @@ async def analyze_intent(request: dict):
 async def create_user(user: dict):
     try:
         uid = user.get("uid")
+        print(f"BACKEND: Processing /users for UID: {uid}")
         users_ref = db.collection('users')
         docs = users_ref.where("uid", "==", uid).limit(1).get()
         if docs:
+            print(f"BACKEND: User {uid} exists. Returning.")
             return {"user": docs[0].to_dict(), "message": "Welcome back"}
         
+        print(f"BACKEND: User {uid} not found. Creating new...")
         new_user_ref = users_ref.document()
         new_user_ref.set(user)
+        print(f"BACKEND: User {uid} created successfully.")
         return {"user": user, "message": "Account created"}
     except Exception as e:
+        print(f"BACKEND ERROR in create_user: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/users/uid/{uid}")
 async def get_user_by_uid(uid: str):
     try:
+        print(f"BACKEND: Fetching user by UID: {uid}")
         docs = db.collection('users').where("uid", "==", uid).limit(1).get()
-        return docs[0].to_dict() if docs else None
-    except:
+        if docs:
+            print(f"BACKEND: Found user: {uid}")
+            return docs[0].to_dict()
+        print(f"BACKEND: User {uid} not found in Firestore.")
+        return None
+    except Exception as e:
+        print(f"BACKEND ERROR in get_user_by_uid: {e}")
         return None

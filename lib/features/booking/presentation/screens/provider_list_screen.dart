@@ -89,7 +89,7 @@ class ProviderMatchCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         '${provider['category'] ?? 'Specialist'} • ${provider['neighborhood'] ?? 'Karachi'}',
-                        style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                        style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                       ),
                     ],
                   ),

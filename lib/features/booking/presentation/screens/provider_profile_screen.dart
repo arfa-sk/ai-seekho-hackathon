@@ -25,8 +25,8 @@ class ProviderProfileScreen extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.4),
-                    Theme.of(context).colorScheme.background,
+                    Colors.black.withValues(alpha: 0.4),
+                    Theme.of(context).colorScheme.surface,
                   ],
                 ),
               ),
@@ -109,7 +109,7 @@ class ProviderProfileScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
-                    color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),
